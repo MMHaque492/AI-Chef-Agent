@@ -14,6 +14,9 @@ client = genai.Client(api_key=api_key)
 
 def generate_recipe(ingredients, cuisine, food_type):
 
+    if not ingredients:
+        return "Error: Ingredients list is empty."
+
     prompt = f"
     {SYSTEM_PROMPT}
 
